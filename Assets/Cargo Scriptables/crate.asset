@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d6a9f7f1834424c9e2dcb7138d486e, type: 3}
+  m_Name: crate
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 7792872703431805189, guid: 82ef75178b173ef4698b669433ec178b, type: 3}
+  boatPrefab: {fileID: 215421945599079558, guid: 4bb21eea898872c419f3f99dc51d5559, type: 3}
+  boatOffset: 0.0344
+  sprite: {fileID: 21300000, guid: 4093cd7818799e2498f406ee930b2768, type: 3}
+  pointsOnCollect: 10
