@@ -21,8 +21,6 @@ public class ObjectSpawner : MonoBehaviour
     public float enemyBoatChance = 0.5f; // 50% chance for enemy boat, 50% for random spawnable
 
     private float nextSpawnTime;
-    public Transform playerTransform;
-
     void Start()
     {
         nextSpawnTime = Time.time + spawnInterval;
@@ -48,7 +46,7 @@ public class ObjectSpawner : MonoBehaviour
         {
             Vector3 spawnPosition = new(randomX, enemyBoatSpawnHeight, randomY);
             GameObject spawnedBoat = Instantiate(enemyBoatPrefab, spawnPosition, Quaternion.identity);
-            spawnedBoat.GetComponent<AIBoatController>().target = playerTransform;
+            spawnedBoat.GetComponent<AIBoatController>().target = BoatController.global.transform;
         }
         else if (spawnablePrefabs != null && spawnablePrefabs.Count > 0)
         {

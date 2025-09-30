@@ -87,16 +87,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 983c95efacdc1464bb184884fb922232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sailLerpSpeed: 30
+  sailLerpSpeed: 20
   sailLimit: 15
-  sailRotationPower: 0.05
+  sailRotationPower: 0.03
   sailPole: {fileID: 6103496900606938073}
   bobFrequency: 2
   bobMagnitude: 0.04
   bobOffset: 0.35
-  boatAccel: 0.4
-  dragCoeff: 0.05
-  topSpeed: 8
+  boatAccel: 0.6
+  dragCoeff: 0.02
+  topSpeed: 7
   emissionRateOverVelocity:
     serializedVersion: 2
     m_Curve:
@@ -148,9 +148,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boat: {fileID: 8731935979674509599}
   target: {fileID: 0}
-  navigationConstant: 5
-  maxSteerAngle: 50
-  minDistance: 1
+  navigationConstant: 4.8
+  maxSteerAngle: 20
   showDebugInfo: 0
 --- !u!33 &1892958068411372123
 MeshFilter:
@@ -239,7 +238,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2300019946113963742}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 373c8cff4f8e6c84197d42f2056d0bad, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

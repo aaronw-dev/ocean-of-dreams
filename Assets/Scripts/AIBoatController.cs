@@ -6,9 +6,8 @@ public class AIBoatController : MonoBehaviour
     [Header("Proportional Navigation")]
     public BoatController boat;
     public Transform target;
-    public float navigationConstant = 3.0f; // Proportional navigation constant (typically 3-5)
-    public float maxSteerAngle = 45f; // Maximum steering angle in degrees
-    public float minDistance = 1f; // Minimum distance to target before stopping
+    public float navigationConstant = 3.0f; 
+    public float maxSteerAngle = 45f; 
 
     [Header("Debug")]
     public bool showDebugInfo = true;
@@ -88,7 +87,7 @@ public class AIBoatController : MonoBehaviour
         float steerCommand = Mathf.Clamp(relativeSteerAngle / maxSteerAngle, -1f, 1f);
 
         // Throttle control
-        float throttleCommand = 1;//CalculateThrottleCommand(distance, toTarget, boatForward);
+        float throttleCommand = 1;
 
         // Apply commands
         boat.SetAIInput(steerCommand, throttleCommand);
@@ -107,27 +106,6 @@ public class AIBoatController : MonoBehaviour
         lastLOSAngle = currentLOSAngle;
         lastTime = Time.time;
     }
-
-    float CalculateThrottleCommand(float distance, Vector3 toTarget, Vector3 forward)
-    {
-        // Stop if very close to target
-        if (distance < minDistance)
-        {
-            return 0f;
-        }
-
-        // Reduce throttle when approaching target
-        float distanceThrottle = Mathf.Clamp01(distance / (minDistance * 5f));
-
-        // Reduce throttle when not aligned with target
-        Vector3 targetDirection = toTarget.normalized;
-        float alignment = Vector3.Dot(forward, targetDirection);
-        float alignmentThrottle = Mathf.Clamp01((alignment + 1f) / 2f); // Map from [-1,1] to [0,1]
-
-        // Combine both factors - use positive value since BoatController uses negative multiplier
-        return Mathf.Min(distanceThrottle, alignmentThrottle);
-    }
-
     void OnDisable()
     {
         // Disable AI control when this component is disabled

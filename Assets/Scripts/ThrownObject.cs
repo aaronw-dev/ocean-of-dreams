@@ -8,7 +8,7 @@ public class ThrownObject : MonoBehaviour
     public float landingThresholdY = 0.5f;
     public float bobAmplitude = 0.1f;
     public float bobFrequency = 2f;
-
+    public float suicideRange = 25f;
     private Rigidbody rb;
     private float landedY;
     private float landedTime;
@@ -37,6 +37,10 @@ public class ThrownObject : MonoBehaviour
             Vector3 pos = transform.position;
             pos.y = landedY + bobOffset;
             transform.position = pos;
+        }
+        if (Vector3.Distance(transform.position, BoatController.global.transform.position) > suicideRange)
+        {
+            Destroy(gameObject);
         }
     }
 

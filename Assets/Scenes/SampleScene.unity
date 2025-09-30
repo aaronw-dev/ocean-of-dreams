@@ -1350,7 +1350,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &394951227
 Transform:
   m_ObjectHideFlags: 0
@@ -1387,8 +1387,7 @@ MonoBehaviour:
   - {fileID: 3531900271595463136, guid: 0615e692e527f4d47a7135ed57283920, type: 3}
   objectSpawnHeight: 1
   enemyBoatSpawnHeight: 0.41
-  enemyBoatChance: 0.2
-  playerTransform: {fileID: 543450651915675331}
+  enemyBoatChance: 0.1
 --- !u!1 &404599035
 GameObject:
   m_ObjectHideFlags: 0
@@ -6783,75 +6782,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 840913208}
   m_CullTransparentMesh: 1
---- !u!1001 &868223114
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 19.21
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.409
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 13.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8256988
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.56411123
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -68.681
-      objectReference: {fileID: 0}
-    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2300019946113963742, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: m_Name
-      value: AI Boat
-      objectReference: {fileID: 0}
-    - target: {fileID: 6106408749577966251, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 543450651915675331}
-    - target: {fileID: 6106408749577966251, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: navigationConstant
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731935979674509599, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-      propertyPath: sailLerpSpeed
-      value: 20
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 34f89aff5477b35449b48dd623328472, type: 3}
 --- !u!1 &1220921931
 GameObject:
   m_ObjectHideFlags: 0
@@ -7301,6 +7231,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1302809005}
   m_CullTransparentMesh: 1
+--- !u!1001 &1386874995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.409
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.76645476
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.6422984
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -79.927
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884308248060718342, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2300019946113963742, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: m_Name
+      value: AI Boat
+      objectReference: {fileID: 0}
+    - target: {fileID: 6106408749577966251, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 543450651915675331}
+    - target: {fileID: 8731935979674509599, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: topSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8731935979674509599, guid: 34f89aff5477b35449b48dd623328472, type: 3}
+      propertyPath: sailRotationPower
+      value: 0.02
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34f89aff5477b35449b48dd623328472, type: 3}
 --- !u!1 &1463487172
 GameObject:
   m_ObjectHideFlags: 0
@@ -7562,7 +7561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sailLerpSpeed: 5
-  sailLimit: 25
+  sailLimit: 20
   sailRotationPower: 0.03
   sailPole: {fileID: 241639570047255783}
   bobFrequency: 2
@@ -7570,7 +7569,7 @@ MonoBehaviour:
   bobOffset: 0.35
   boatAccel: 0.4
   dragCoeff: 0.05
-  topSpeed: 5
+  topSpeed: 6
   emissionRateOverVelocity:
     serializedVersion: 2
     m_Curve:
@@ -8532,7 +8531,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919132147725581433}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 373c8cff4f8e6c84197d42f2056d0bad, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -8979,4 +8978,4 @@ SceneRoots:
   - {fileID: 1618415521}
   - {fileID: 1463487176}
   - {fileID: 543450651915675331}
-  - {fileID: 868223114}
+  - {fileID: 1386874995}

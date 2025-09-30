@@ -135,6 +135,7 @@ MonoBehaviour:
   landingThresholdY: 0.5
   bobAmplitude: 0.1
   bobFrequency: 2
+  suicideRange: 25
   explosionPrefab: {fileID: 3353178195065484365, guid: c699e808d4741684486ae704c0ee745a, type: 3}
 --- !u!136 &8429812114954260545
 CapsuleCollider:

@@ -33,10 +33,16 @@ public class BoatController : MonoBehaviour
     [HideInInspector] public float aiVerticalInput = 0f;
 
     Rigidbody rb;
+    public static BoatController global;
     public void RefreshInventory()
     {
         invui.OnInventoryChanged();
         invman.UpdateVisuals();
+    }
+    private void Awake()
+    {
+        if (!useAIControl)
+            global = this;
     }
     void Start()
     {
@@ -57,7 +63,7 @@ public class BoatController : MonoBehaviour
             rb.linearVelocity += boatAccel * verticalInput * transform.forward;
         }
 
-        rb.linearVelocity *= 1 - dragCoeff;
+        rb.linearVelocity *= (1 - dragCoeff);
         rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, topSpeed);
 
         // Apply steering input only if canSteer is true
@@ -69,6 +75,7 @@ public class BoatController : MonoBehaviour
         }
         var emission = particles.emission;
         emission.rateOverTime = emissionRateOverVelocity.Evaluate(rb.linearVelocity.magnitude / topSpeed);
+
 
         if (!useAIControl)
         {
@@ -97,9 +104,8 @@ public class BoatController : MonoBehaviour
             }
         }
     }
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         if (Physics.Raycast(ray, out RaycastHit hit, 100f, groundLayer))
         {

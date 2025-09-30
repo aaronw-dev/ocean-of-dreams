@@ -128,7 +128,8 @@ MonoBehaviour:
   landingThresholdY: 0.5
   bobAmplitude: 0.05
   bobFrequency: 1
-  explosionPrefab: {fileID: 417761080263594737, guid: 7800b8f6b712bfe49bd663eeb3ebe1e4, type: 3}
+  suicideRange: 25
+  explosionPrefab: {fileID: 3353178195065484365, guid: c699e808d4741684486ae704c0ee745a, type: 3}
 --- !u!54 &6807203627094843360
 Rigidbody:
   m_ObjectHideFlags: 0
