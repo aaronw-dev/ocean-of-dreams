@@ -130,6 +130,7 @@ MonoBehaviour:
   bobFrequency: 1
   suicideRange: 25
   explosionPrefab: {fileID: 3353178195065484365, guid: c699e808d4741684486ae704c0ee745a, type: 3}
+  splashPrefab: {fileID: 4773446771622877486, guid: 514d9f25e08a6c247a8a7db499934b57, type: 3}
 --- !u!54 &6807203627094843360
 Rigidbody:
   m_ObjectHideFlags: 0

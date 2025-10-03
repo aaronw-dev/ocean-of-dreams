@@ -12,6 +12,8 @@ public class ThrownObject : MonoBehaviour
     private Rigidbody rb;
     private float landedY;
     private float landedTime;
+    public GameObject explosionPrefab;
+    public GameObject splashPrefab;
 
     void Start()
     {
@@ -27,6 +29,7 @@ public class ThrownObject : MonoBehaviour
             {
                 rb.isKinematic = true;
             }
+            Instantiate(splashPrefab, transform.position, Quaternion.Euler(-90, 0, 0));
             landedY = transform.position.y;
             landedTime = Time.time;
         }
@@ -44,7 +47,6 @@ public class ThrownObject : MonoBehaviour
         }
     }
 
-    public GameObject explosionPrefab;
 
     void OnTriggerEnter(Collider collision)
     {
