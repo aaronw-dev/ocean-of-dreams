@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-
 public class ObjectSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
@@ -19,6 +18,8 @@ public class ObjectSpawner : MonoBehaviour
     [Header("Spawn Probability")]
     [Range(0f, 1f)]
     public float enemyBoatChance = 0.5f; // 50% chance for enemy boat, 50% for random spawnable
+
+    public int maxItems = 10;
 
     private float nextSpawnTime;
     void Start()
@@ -50,12 +51,15 @@ public class ObjectSpawner : MonoBehaviour
         }
         else if (spawnablePrefabs != null && spawnablePrefabs.Count > 0)
         {
-            int index = Random.Range(0, spawnablePrefabs.Count);
-            GameObject prefabToSpawn = spawnablePrefabs[index];
-            if (prefabToSpawn != null)
+            if (FindObjectsByType(typeof(ThrownObject), FindObjectsSortMode.None).Length < maxItems)
             {
-                Vector3 spawnPosition = new(randomX, objectSpawnHeight, randomY);
-                GameObject spawnedObject = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+                int index = Random.Range(0, spawnablePrefabs.Count);
+                GameObject prefabToSpawn = spawnablePrefabs[index];
+                if (prefabToSpawn != null)
+                {
+                    Vector3 spawnPosition = new(randomX, objectSpawnHeight, randomY);
+                    GameObject spawnedObject = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+                }
             }
         }
     }
