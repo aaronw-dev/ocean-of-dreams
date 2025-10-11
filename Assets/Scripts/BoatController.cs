@@ -39,7 +39,7 @@ public class BoatController : MonoBehaviour
     public Image healthBarImage;
     public float MaxHealth { get => maxHealth; set => maxHealth = value; }
     public float CurrentHealth { get => currentHealth; set => currentHealth = Mathf.Clamp(value, 0, maxHealth); }
-
+    public GameObject splinterParticles;
     Rigidbody rb;
     public static BoatController global;
 
@@ -130,5 +130,33 @@ public class BoatController : MonoBehaviour
     {
         currentHealth -= damage;
         healthBarImage.fillAmount = currentHealth / maxHealth;
+    }
+    void OnCollisionEnter(Collision collision)
+    {
+        Rigidbody otherRb = collision.rigidbody;
+        if (otherRb != null)
+        {
+            Vector3 normal = collision.GetContact(0).normal;
+            Vector3 contactPoint = collision.GetContact(0).point;
+
+            Vector3 myVelocityAtPoint = rb.GetPointVelocity(contactPoint);
+            Vector3 otherVelocityAtPoint = otherRb.GetPointVelocity(contactPoint);
+
+            float mySpeed = Vector3.Dot(myVelocityAtPoint, normal);
+            float otherSpeed = Vector3.Dot(otherVelocityAtPoint, -normal);
+
+            // Only take damage if we are the slower one
+            if (mySpeed > otherSpeed)
+            {
+                float relativeVelocity = Mathf.Abs(mySpeed - otherSpeed);
+                TakeDamage(relativeVelocity * 4f);
+                GameObject splinters = Instantiate(splinterParticles, contactPoint, Quaternion.identity);
+                splinters.transform.up = normal;
+                if (!useAIControl)
+                {
+                    CameraShakeManager.global.Shake(0.7f, relativeVelocity * 0.5f);
+                }
+            }
+        }
     }
 }

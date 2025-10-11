@@ -3,9 +3,11 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class AudioManager : MonoBehaviour
 {
-    private AudioSource audioSource;
+    public AudioSource sfxAudioSource;
+    public AudioSource musicAudioSource;
     public static AudioManager global;
-
+    [HideInInspector]
+    public float sfxVolume;
     private void Awake()
     {
         if (global != null && global != this)
@@ -15,21 +17,20 @@ public class AudioManager : MonoBehaviour
         }
         global = this;
         DontDestroyOnLoad(gameObject);
-        audioSource = GetComponent<AudioSource>();
+        sfxAudioSource = GetComponent<AudioSource>();
     }
-    public void PlayAudioOneShot(AudioClip clip, float volumeScale = 1)
+    public void PlayAudioOneShot(AudioClip clip)
     {
-        audioSource.PlayOneShot(clip, volumeScale);
+        sfxAudioSource.PlayOneShot(clip, sfxVolume);
     }
     public void PlaySoundtrack(AudioClip track)
     {
-        if (audioSource.isPlaying)
-            audioSource.Stop();
-        audioSource.clip = track;
-        audioSource.Play();
+        if (musicAudioSource.isPlaying)
+            musicAudioSource.Stop();
+        musicAudioSource.clip = track;
+        musicAudioSource.Play();
     }
     public void SetVolume(float volume)
     {
-        audioSource.volume = volume;
     }
 }

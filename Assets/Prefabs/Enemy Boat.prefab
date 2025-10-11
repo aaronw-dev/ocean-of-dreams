@@ -401,6 +401,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   healthBarImage: {fileID: 6991172912286446502}
+  splinterParticles: {fileID: 1932128374102998138, guid: e82703a8f53a29e4ab0e8fe98a2a0f45, type: 3}
 --- !u!114 &2198907823899324586
 MonoBehaviour:
   m_ObjectHideFlags: 0

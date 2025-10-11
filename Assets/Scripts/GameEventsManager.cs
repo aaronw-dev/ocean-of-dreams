@@ -6,7 +6,6 @@ public class GameEventsManager : MonoBehaviour
 {
     public AudioClip mainMenuAudio;
     public AudioClip mainGameAudio;
-
     public static GameEventsManager global;
 
     private void Awake()
@@ -26,7 +25,6 @@ public class GameEventsManager : MonoBehaviour
             AudioManager.global.PlaySoundtrack(mainMenuAudio);
         else if (SceneManager.GetActiveScene().name == "Game")
             AudioManager.global.PlaySoundtrack(mainGameAudio);
-
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
     public void LoadScene(string name)
