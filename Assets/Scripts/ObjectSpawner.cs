@@ -1,5 +1,5 @@
 using UnityEngine;
-using System.Collections.Generic;
+
 public class ObjectSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
@@ -7,19 +7,9 @@ public class ObjectSpawner : MonoBehaviour
     public Vector2 yRange = new Vector2(-50f, 50f);
     public float spawnInterval = 5f;
 
-    [Header("Prefabs")]
+    [Header("Enemy Boat")]
     public GameObject enemyBoatPrefab;
-    public List<GameObject> spawnablePrefabs; // List of spawnable objects (e.g., barrels, crates, etc.)
-
-    [Header("Spawn Heights")]
-    public float objectSpawnHeight = 1f;
     public float enemyBoatSpawnHeight = 0.41f;
-
-    [Header("Spawn Probability")]
-    [Range(0f, 1f)]
-    public float enemyBoatChance = 0.5f; // 50% chance for enemy boat, 50% for random spawnable
-
-    public int maxItems = 10;
 
     private float nextSpawnTime;
     void Start()
@@ -31,46 +21,61 @@ public class ObjectSpawner : MonoBehaviour
     {
         if (Time.time >= nextSpawnTime)
         {
-            SpawnRandomObject();
+            SpawnEnemyBoat();
             nextSpawnTime = Time.time + spawnInterval;
         }
     }
 
-    void SpawnRandomObject()
+    void SpawnEnemyBoat()
     {
+        if (enemyBoatPrefab == null)
+        {
+            Debug.LogWarning("Enemy boat prefab is not assigned!");
+            return;
+        }
+
+        // Generate random position within specified ranges
         float randomX = Random.Range(xRange.x, xRange.y) + transform.position.x;
-        float randomY = Random.Range(yRange.x, yRange.y) + transform.position.z;
+        float randomZ = Random.Range(yRange.x, yRange.y) + transform.position.z;
 
-        bool spawnEnemyBoat = Random.value < enemyBoatChance;
+        // Spawn enemy boat at specified height
+        Vector3 spawnPosition = new Vector3(randomX, enemyBoatSpawnHeight, randomZ);
+        GameObject spawnedBoat = Instantiate(enemyBoatPrefab, spawnPosition, Quaternion.identity);
 
-        if (spawnEnemyBoat && enemyBoatPrefab != null)
+        // Set target to player boat if AIBoatController exists
+        AIBoatController aiController = spawnedBoat.GetComponent<AIBoatController>();
+        if (aiController != null && BoatController.global != null)
         {
-            Vector3 spawnPosition = new(randomX, enemyBoatSpawnHeight, randomY);
-            GameObject spawnedBoat = Instantiate(enemyBoatPrefab, spawnPosition, Quaternion.identity);
-            spawnedBoat.GetComponent<AIBoatController>().target = BoatController.global.transform;
+            aiController.target = BoatController.global.transform;
         }
-        else if (spawnablePrefabs != null && spawnablePrefabs.Count > 0)
-        {
-            if (FindObjectsByType(typeof(ThrownObject), FindObjectsSortMode.None).Length < maxItems)
-            {
-                int index = Random.Range(0, spawnablePrefabs.Count);
-                GameObject prefabToSpawn = spawnablePrefabs[index];
-                if (prefabToSpawn != null)
-                {
-                    Vector3 spawnPosition = new(randomX, objectSpawnHeight, randomY);
-                    GameObject spawnedObject = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
-                }
-            }
-        }
+
+        Debug.Log($"Spawned enemy boat at {spawnPosition}");
     }
 
     public void SpawnNow()
     {
-        SpawnRandomObject();
+        SpawnEnemyBoat();
     }
 
     public void SetSpawnInterval(float newInterval)
     {
         spawnInterval = newInterval;
+    }
+
+    // Draw gizmo in the editor to visualize spawn area
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Vector3 center = new Vector3(
+            (xRange.x + xRange.y) / 2f + transform.position.x,
+            enemyBoatSpawnHeight,
+            (yRange.x + yRange.y) / 2f + transform.position.z
+        );
+        Vector3 size = new Vector3(
+            Mathf.Abs(xRange.y - xRange.x),
+            0.1f,
+            Mathf.Abs(yRange.y - yRange.x)
+        );
+        Gizmos.DrawWireCube(center, size);
     }
 }

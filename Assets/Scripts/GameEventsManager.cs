@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameEventsManager : MonoBehaviour
 {
     public AudioClip mainMenuAudio;
+    public AudioClip mainGameAudio;
 
     public static GameEventsManager global;
 
@@ -23,6 +24,8 @@ public class GameEventsManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Main Menu")
             AudioManager.global.PlaySoundtrack(mainMenuAudio);
+        else if (SceneManager.GetActiveScene().name == "Game")
+            AudioManager.global.PlaySoundtrack(mainGameAudio);
 
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
@@ -48,5 +51,7 @@ public class GameEventsManager : MonoBehaviour
     {
         if (scene.name == "Main Menu")
             AudioManager.global.PlaySoundtrack(mainMenuAudio);
+        else if (scene.name == "Main Menu")
+            AudioManager.global.PlaySoundtrack(mainGameAudio);
     }
 }

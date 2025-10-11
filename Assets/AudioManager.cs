@@ -15,9 +15,6 @@ public class AudioManager : MonoBehaviour
         }
         global = this;
         DontDestroyOnLoad(gameObject);
-    }
-    private void Start()
-    {
         audioSource = GetComponent<AudioSource>();
     }
     public void PlayAudioOneShot(AudioClip clip, float volumeScale = 1)
