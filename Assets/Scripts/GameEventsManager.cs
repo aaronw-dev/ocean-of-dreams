@@ -49,7 +49,11 @@ public class GameEventsManager : MonoBehaviour
     {
         if (scene.name == "Main Menu")
             AudioManager.global.PlaySoundtrack(mainMenuAudio);
-        else if (scene.name == "Main Menu")
+        else if (scene.name == "Game")
             AudioManager.global.PlaySoundtrack(mainGameAudio);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }

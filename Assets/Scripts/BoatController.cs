@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -20,20 +21,38 @@ public class BoatController : MonoBehaviour
     public LayerMask groundLayer;
     public Transform directionArrow;
     public CannonCoordination cannonManager;
+    public Transform boatModel;
+    public Animator sinkAnimator;
+    public int score = 500;
+    public GameObject pausePanel;
+    public GameObject gameoverPanel;
 
     [Header("Boat Functionality")]
     public bool canDrive = true;
     public bool canSteer = true;
+
+    [Header("Stability")]
+    public float uprightForce = 500f;
+    public float angularDamping = 0.95f;
+    public float maxAngularVelocity = 5f;
 
     [Header("AI Control")]
     public bool useAIControl = false;
     [HideInInspector] public float aiHorizontalInput = 0f;
     [HideInInspector] public float aiVerticalInput = 0f;
 
-    // Health properties
     [Header("Health")]
-    [SerializeField] private float maxHealth = 100f;
-    [SerializeField] private float currentHealth = 100f;
+    public float maxHealth = 100f;
+    public float currentHealth = 100f;
+    public Color maxHealthColor = Color.green;
+    public Color minHealthColor = Color.red;
+    public float repairDuration = 5f;
+    public AudioSource repairAudioSource;
+    public AudioClip shieldFinished;
+    public GameObject repairBarContainer;
+    public Image repairBar;
+    private float repairTimer = 0;
+    public GameObject cratePrefab;
 
     [Header("UI")]
     public Image healthBarImage;
@@ -41,6 +60,7 @@ public class BoatController : MonoBehaviour
     public float CurrentHealth { get => currentHealth; set => currentHealth = Mathf.Clamp(value, 0, maxHealth); }
     public GameObject splinterParticles;
     Rigidbody rb;
+    bool hasSunk;
     public static BoatController global;
 
     private void Awake()
@@ -51,17 +71,19 @@ public class BoatController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        repairTimer = repairDuration;
+        if (pausePanel)
+            pausePanel.SetActive(false);
     }
 
     void Update()
     {
         float bobHeight = (Mathf.Sin(Time.time * bobFrequency) * bobMagnitude) + bobOffset;
-        //rb.MovePosition(new Vector3(transform.position.x, bobHeight, transform.position.z));
+        boatModel.localPosition = new Vector3(0, bobHeight, 0);
 
         float horizontalInput = GetHorizontalInput();
         float verticalInput = GetVerticalInput();
 
-        // Apply drive input only if canDrive is true
         if (canDrive)
         {
             rb.linearVelocity += boatAccel * verticalInput * transform.forward;
@@ -70,32 +92,123 @@ public class BoatController : MonoBehaviour
         rb.linearVelocity *= 1 - dragCoeff * Time.deltaTime;
         rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, topSpeed);
 
-        // Apply steering input only if canSteer is true
         if (canSteer)
         {
             sailAngle = Mathf.Lerp(sailAngle, horizontalInput * sailLimit, sailLerpSpeed * Time.deltaTime);
             sailPole.localEulerAngles = new Vector3(-90, sailAngle, 0);
-            rb.angularVelocity = rb.linearVelocity.magnitude * sailAngle * sailRotationPower * transform.up;
+            rb.AddTorque(rb.linearVelocity.magnitude * sailAngle * sailRotationPower * Vector3.up, ForceMode.Acceleration);
         }
+
         var emission = particles.emission;
         emission.rateOverTime = emissionRateOverVelocity.Evaluate(rb.linearVelocity.magnitude / topSpeed);
 
+        Vector3 currentUp = transform.up;
+        Vector3 desiredUp = Vector3.up;
+
+        Vector3 torqueDirection = Vector3.Cross(currentUp, desiredUp);
+        rb.AddTorque(torqueDirection * uprightForce, ForceMode.Force);
+
+        rb.angularVelocity *= angularDamping;
+
+        rb.angularVelocity = Vector3.ClampMagnitude(rb.angularVelocity, maxAngularVelocity);
+
         if (!useAIControl)
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                if (pausePanel.activeSelf)
+                    ResumeGame();
+                else
+                    PauseGame();
             }
-            if (Input.GetMouseButtonDown(0))
+            if (currentHealth > 0)
             {
-                cannonManager.Salvo();
+                if (Input.GetMouseButtonDown(0))
+                {
+                    cannonManager.Salvo();
+                }
+                if (Input.GetKeyDown(KeyCode.R) && currentHealth < maxHealth && ScoreManager.global.GetScore() >= 500)
+                {
+                    repairAudioSource.Play();
+                    repairBarContainer.SetActive(true);
+                }
+                else if (Input.GetKeyUp(KeyCode.R))
+                {
+                    repairAudioSource.Stop();
+                }
+
+                if (Input.GetKey(KeyCode.R) && ScoreManager.global.GetScore() >= 500)
+                    repairTimer -= Time.deltaTime;
+                else
+                    repairTimer += Time.deltaTime;
+            }
+            repairTimer = Mathf.Clamp(repairTimer, 0, repairDuration);
+            repairBar.fillAmount = 1 - (repairTimer / repairDuration);
+            if (repairTimer >= repairDuration)
+                repairBarContainer.SetActive(false);
+            else if (repairTimer == 0)
+            {
+                currentHealth += 50;
+                ScoreManager.global.AddScore(-500);
+                repairTimer = repairDuration;
+                AudioManager.global.PlayAudioOneShot(shieldFinished);
+                repairAudioSource.Stop();
+                repairBarContainer.SetActive(false);
             }
         }
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !hasSunk)
         {
+            hasSunk = true;
             canDrive = false;
             canSteer = false;
+            if (directionArrow)
+                directionArrow.gameObject.SetActive(false);
+            sinkAnimator.Play("sink");
+            int crateCount = (int)Mathf.Floor(score / 100f);
+            if (gameoverPanel)
+                gameoverPanel.SetActive(true);
+            for (int i = 0; i < crateCount; i++)
+            {
+                Vector3 spawnPos = transform.position + Vector3.up * 3f;
+                GameObject crate = Instantiate(cratePrefab, spawnPos, Random.rotation);
+                Rigidbody crateRb = crate.GetComponent<Rigidbody>();
+                FloatingItem item = crate.GetComponent<FloatingItem>();
+                item.score = 100;
+                if (crateRb != null)
+                {
+                    Vector3 randomForce = new Vector3(
+                        Random.Range(-2f, 2f),
+                        Random.Range(4f, 8f),
+                        Random.Range(-2f, 2f)
+                    );
+                    Vector3 randomTorque = Random.insideUnitSphere * 10f;
+                    crateRb.AddForce(randomForce, ForceMode.Impulse);
+                    crateRb.AddTorque(randomTorque, ForceMode.Impulse);
+                }
+            }
+            if (useAIControl)
+                Time.timeScale = 0;
+            StartCoroutine(dieAfterTime());
         }
+        healthBarImage.fillAmount = Mathf.Lerp(healthBarImage.fillAmount, currentHealth / maxHealth, Time.deltaTime * 3);
+        healthBarImage.color = Color.Lerp(minHealthColor, maxHealthColor, healthBarImage.fillAmount);
+    }
+    IEnumerator dieAfterTime()
+    {
+        yield return new WaitForSeconds(15f);
+        Destroy(gameObject);
+    }
+    public void PauseGame()
+    {
+        if (pausePanel)
+            pausePanel.SetActive(true);
+        Time.timeScale = 0;
+    }
+    public void ResumeGame()
+    {
+        if (pausePanel)
+            pausePanel.SetActive(false);
+        Time.timeScale = 1;
     }
     private void FixedUpdate()
     {
@@ -129,13 +242,14 @@ public class BoatController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
-        healthBarImage.fillAmount = currentHealth / maxHealth;
     }
     void OnCollisionEnter(Collision collision)
     {
         Rigidbody otherRb = collision.rigidbody;
         if (otherRb != null)
         {
+            repairTimer = repairDuration;
+
             Vector3 normal = collision.GetContact(0).normal;
             Vector3 contactPoint = collision.GetContact(0).point;
 

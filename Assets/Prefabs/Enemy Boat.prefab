@@ -102,17 +102,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 242326075819325126}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.158}
-  m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.1579999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7092648482284751979}
-  m_Father: {fileID: 4006227501331558374}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 6011970730762599647}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0, y: 4.123}
+  m_AnchoredPosition: {x: -0, y: 4.102}
   m_SizeDelta: {x: 2, y: 0.2337}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &3456402213780416766
@@ -336,9 +336,6 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6011970730762599647}
-  - {fileID: 2730472495320678765}
-  - {fileID: 6679979518762790857}
-  - {fileID: 8437638495360329217}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -118.511, z: 0}
 --- !u!114 &4626150860252632569
@@ -353,16 +350,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 983c95efacdc1464bb184884fb922232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sailLerpSpeed: 1
-  sailLimit: 20
-  sailRotationPower: 0.01
+  sailLerpSpeed: 5
+  sailLimit: 40
+  sailRotationPower: 0.03
   sailPole: {fileID: 8307121232476937288}
   bobFrequency: 2
   bobMagnitude: 0.04
-  bobOffset: 0.35
+  bobOffset: 0.021
   boatAccel: 0.05
   dragCoeff: 0.6
-  topSpeed: 3.5
+  topSpeed: 4
   emissionRateOverVelocity:
     serializedVersion: 2
     m_Curve:
@@ -393,13 +390,27 @@ MonoBehaviour:
     m_Bits: 8
   directionArrow: {fileID: 0}
   cannonManager: {fileID: 0}
+  boatModel: {fileID: 6011970730762599647}
+  sinkAnimator: {fileID: 1458826041440916081}
+  score: 500
   canDrive: 1
   canSteer: 1
+  uprightForce: 600
+  angularDamping: 0.9
+  maxAngularVelocity: 5
   useAIControl: 1
   aiHorizontalInput: 0
   aiVerticalInput: 0
   maxHealth: 100
   currentHealth: 100
+  maxHealthColor: {r: 0.81960785, g: 0.29803923, b: 0.28235295, a: 1}
+  minHealthColor: {r: 0.81960785, g: 0.29803923, b: 0.28235295, a: 1}
+  repairDuration: 5
+  repairAudioSource: {fileID: 0}
+  shieldFinished: {fileID: 0}
+  repairBarContainer: {fileID: 0}
+  repairBar: {fileID: 0}
+  cratePrefab: {fileID: 215421945599079558, guid: a0d28e295a743bb44805f095a85151f3, type: 3}
   healthBarImage: {fileID: 6991172912286446502}
   splinterParticles: {fileID: 1932128374102998138, guid: e82703a8f53a29e4ab0e8fe98a2a0f45, type: 3}
 --- !u!114 &2198907823899324586
@@ -416,7 +427,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boat: {fileID: 4626150860252632569}
   target: {fileID: 0}
-  navigationConstant: 80
+  navigationConstant: 3
   maxSteerAngle: 20
   showDebugInfo: 0
 --- !u!54 &2462750740244557153
@@ -444,7 +455,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 84
+  m_Constraints: 4
   m_CollisionDetection: 0
 --- !u!114 &1727148317659159941
 MonoBehaviour:
@@ -473,111 +484,9 @@ MonoBehaviour:
   - {fileID: 3228121317157384518}
   - {fileID: 5555532895450783184}
   cannonSFX: []
---- !u!1 &6799691402871980729
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2730472495320678765}
-  - component: {fileID: 2640207799871081126}
-  m_Layer: 0
-  m_Name: Spawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &2730472495320678765
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6799691402871980729}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4006227501331558374}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2640207799871081126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6799691402871980729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d552ec414d140a4293fffb9fc3ad000, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  xRange: {x: -25, y: 25}
-  yRange: {x: -25, y: 25}
-  spawnInterval: 2
-  enemyBoatPrefab: {fileID: 2300019946113963742, guid: 34f89aff5477b35449b48dd623328472, type: 3}
-  enemyBoatSpawnHeight: 0.41
---- !u!1 &7144562894774930289
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6679979518762790857}
-  - component: {fileID: 2737196649524419220}
-  m_Layer: 0
-  m_Name: Decal Projector
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6679979518762790857
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7144562894774930289}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.998, z: 0.425}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4006227501331558374}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2737196649524419220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7144562894774930289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 2100000, guid: bbbdc72cb3546b748be820891e84eb1e, type: 2}
-  m_DrawDistance: 1000
-  m_FadeScale: 0.9
-  m_StartAngleFade: 180
-  m_EndAngleFade: 180
-  m_UVScale: {x: 1, y: 1}
-  m_UVBias: {x: 0, y: 0}
-  m_DecalLayerMask: 1
-  m_ScaleMode: 0
-  m_Offset: {x: 0, y: 0, z: -0.12}
-  m_Size: {x: 1, y: 1, z: 0.24}
-  m_FadeFactor: 1
+  cannonEmpty: {fileID: 0}
+  cannonSprites: []
+  isPlayer: 0
 --- !u!1001 &7906771791177219337
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -589,19 +498,19 @@ PrefabInstance:
     - target: {fileID: 642938043844132826, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 28ef4899124f81e4da39e6ba825911a4, type: 2}
     - target: {fileID: 994301404617075662, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 75c7bfd13c4ac50468c56e789371c163, type: 2}
     - target: {fileID: 1038556655248050448, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 75c7bfd13c4ac50468c56e789371c163, type: 2}
     - target: {fileID: 2738082253521087878, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 75c7bfd13c4ac50468c56e789371c163, type: 2}
     - target: {fileID: 4527437638643483094, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -645,7 +554,7 @@ PrefabInstance:
     - target: {fileID: 5836828356184516812, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 75c7bfd13c4ac50468c56e789371c163, type: 2}
     - target: {fileID: 6798231355442606376, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: m_Name
       value: universal ship body
@@ -653,11 +562,17 @@ PrefabInstance:
     - target: {fileID: 6814714865640903233, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0285238fb9819d54392255acee3fc3cf, type: 2}
+      objectReference: {fileID: 2100000, guid: 75c7bfd13c4ac50468c56e789371c163, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4527437638643483094, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8437638495360329217}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6798231355442606376, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1458826041440916081}
   m_SourcePrefab: {fileID: 100100000, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
 --- !u!114 &358878219693442277 stripped
 MonoBehaviour:
@@ -725,6 +640,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b93adcb89843d4983951658d715a95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &3738643461073947681 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6798231355442606376, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
+  m_PrefabInstance: {fileID: 7906771791177219337}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1458826041440916081
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3738643461073947681}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 208381b77c62f6243ae788e9c9b52a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &5555532895450783184 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2351803380133077209, guid: 6e5ed68d4b7a89b49919535ee2f66f1c, type: 3}
