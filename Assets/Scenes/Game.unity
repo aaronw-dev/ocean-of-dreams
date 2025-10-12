@@ -2617,7 +2617,8 @@ MonoBehaviour:
     image: {fileID: -209676926, guid: f326af616e3dbeb4aa2a18cf93f4804b, type: 3}
   - text: And use A and D to turn left and right.
     image: {fileID: -1715426480, guid: f326af616e3dbeb4aa2a18cf93f4804b, type: 3}
-  - text: And of course, left click to fire cannons on each side.
+  - text: And of course, left click to fire cannons on each side. Use them to take
+      down your enemies.
     image: {fileID: -209676926, guid: f326af616e3dbeb4aa2a18cf93f4804b, type: 3}
   - text: The figure in the bottom right of your screen shows your ship's health
       and the status of your cannons.
@@ -9013,6 +9014,11 @@ MonoBehaviour:
   repairBarContainer: {fileID: 177404286}
   repairBar: {fileID: 2005485573}
   cratePrefab: {fileID: 215421945599079558, guid: a0d28e295a743bb44805f095a85151f3, type: 3}
+  crashSounds:
+  - {fileID: 8300000, guid: 88edee6e2bc53454b8f1b21ca5fc1654, type: 3}
+  - {fileID: 8300000, guid: b549d319cfa1f574481446e628cd2523, type: 3}
+  - {fileID: 8300000, guid: ab8e4918ce449494c8bc91b0f62aca9f, type: 3}
+  - {fileID: 8300000, guid: 97285a956557009498adf1efe45de543, type: 3}
   healthBarImage: {fileID: 1110088372}
   splinterParticles: {fileID: 1932128374102998138, guid: e82703a8f53a29e4ab0e8fe98a2a0f45, type: 3}
 --- !u!1 &1614152006
@@ -11393,7 +11399,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

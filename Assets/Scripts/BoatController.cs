@@ -54,6 +54,7 @@ public class BoatController : MonoBehaviour
     public Image repairBar;
     private float repairTimer = 0;
     public GameObject cratePrefab;
+    public AudioClip[] crashSounds;
 
     [Header("UI")]
     public Image healthBarImage;
@@ -271,6 +272,7 @@ public class BoatController : MonoBehaviour
                 {
                     CameraShakeManager.global.Shake(0.7f, relativeVelocity * 0.5f);
                 }
+                AudioManager.global.PlayAudioOneShot(crashSounds[Random.Range(0, crashSounds.Length - 1)]);
             }
         }
     }

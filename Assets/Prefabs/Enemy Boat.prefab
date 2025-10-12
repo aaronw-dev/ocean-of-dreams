@@ -393,6 +393,8 @@ MonoBehaviour:
   boatModel: {fileID: 6011970730762599647}
   sinkAnimator: {fileID: 1458826041440916081}
   score: 500
+  pausePanel: {fileID: 0}
+  gameoverPanel: {fileID: 0}
   canDrive: 1
   canSteer: 1
   uprightForce: 600
@@ -411,6 +413,11 @@ MonoBehaviour:
   repairBarContainer: {fileID: 0}
   repairBar: {fileID: 0}
   cratePrefab: {fileID: 215421945599079558, guid: a0d28e295a743bb44805f095a85151f3, type: 3}
+  crashSounds:
+  - {fileID: 8300000, guid: 88edee6e2bc53454b8f1b21ca5fc1654, type: 3}
+  - {fileID: 8300000, guid: b549d319cfa1f574481446e628cd2523, type: 3}
+  - {fileID: 8300000, guid: ab8e4918ce449494c8bc91b0f62aca9f, type: 3}
+  - {fileID: 8300000, guid: 97285a956557009498adf1efe45de543, type: 3}
   healthBarImage: {fileID: 6991172912286446502}
   splinterParticles: {fileID: 1932128374102998138, guid: e82703a8f53a29e4ab0e8fe98a2a0f45, type: 3}
 --- !u!114 &2198907823899324586
