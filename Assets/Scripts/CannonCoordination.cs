@@ -38,7 +38,7 @@ public class CannonCoordination : MonoBehaviour
             foreach (CannonController cannon in cannons)
             {
                 Transform firer = cannon.cannonFirer;
-                // Calculate distance in the boat's local XZ plane
+
                 Vector3 localFirer = transform.InverseTransformPoint(firer.position);
                 Vector3 localHit = transform.InverseTransformPoint(hit2.point);
                 localFirer.y = 0;
@@ -47,7 +47,6 @@ public class CannonCoordination : MonoBehaviour
                 float force = cannon.cannonForce;
                 float gravity = Mathf.Abs(Physics.gravity.y);
 
-                // Calculate angle in radians using projectile motion formula
                 float angleRad = 0f;
                 if (force > 0.01f)
                 {

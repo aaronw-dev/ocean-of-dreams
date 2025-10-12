@@ -7,7 +7,7 @@ public class CanvasBillboard : MonoBehaviour
         if (Camera.main != null)
         {
             transform.LookAt(Camera.main.transform);
-            transform.Rotate(0, 180, 0); // Optional: flip if needed
+            transform.Rotate(0, 180, 0);
         }
     }
 }

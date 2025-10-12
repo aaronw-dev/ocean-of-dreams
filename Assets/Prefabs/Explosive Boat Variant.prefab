@@ -1486,7 +1486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d283bb30a85d07b4cb0afa65cffce1e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectionRadius: 4
+  detectionRadius: 2.78
   damage: 50
   impactForce: 80
   explosionPrefab: {fileID: 3353178195065484365, guid: c699e808d4741684486ae704c0ee745a, type: 3}

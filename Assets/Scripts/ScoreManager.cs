@@ -15,7 +15,7 @@ public class ScoreManager : MonoBehaviour
     void Update()
     {
         lerpScore = Mathf.Lerp(lerpScore, (float)score, Time.deltaTime * 5);
-        scoreText.text = Mathf.CeilToInt(lerpScore).ToString() + " pts";
+        scoreText.text = Mathf.RoundToInt(lerpScore).ToString() + " pts";
         gameEnd.text = $"You finished with {Mathf.CeilToInt(score)} points!";
     }
     public void AddScore(int _score)

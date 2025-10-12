@@ -41,7 +41,7 @@ public class ProximityBomb : MonoBehaviour
                 // Calculate distance-based damage
                 float distance = Vector3.Distance(transform.position, hit.transform.position);
                 float t = Mathf.Clamp01(distance / detectionRadius);
-                float distanceDamage = Mathf.Lerp(damage + 20f, 0f, t);
+                float distanceDamage = Mathf.Lerp(damage, 0f, t) + 10f;
 
                 boatController.TakeDamage(distanceDamage);
 
@@ -68,6 +68,6 @@ public class ProximityBomb : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + Vector3.up * 2, detectionRadius);
+        Gizmos.DrawWireSphere(transform.position + Vector3.up * 1, detectionRadius);
     }
 }

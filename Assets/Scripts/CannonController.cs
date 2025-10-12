@@ -11,7 +11,7 @@ public class CannonController : MonoBehaviour
     float cannonLerpSpeed = 5;
     private Transform cannonPivot;
 
-    public float fireCooldown = 2f; // Time in seconds between shots
+    public float fireCooldown = 2f;
     public float fireTimer = 0f;
 
     void Start()
@@ -36,6 +36,6 @@ public class CannonController : MonoBehaviour
         Rigidbody ballRB = cannonBall.GetComponent<Rigidbody>();
         ballRB.AddForce(cannonFirer.transform.forward * cannonForce, ForceMode.Impulse);
 
-        fireTimer = 0f; // Reset timer after firing
+        fireTimer = 0f;
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -123,7 +124,7 @@ public class BoatController : MonoBehaviour
             }
             if (currentHealth > 0)
             {
-                if (Input.GetMouseButtonDown(0))
+                if (Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject())
                 {
                     cannonManager.Salvo();
                 }
@@ -186,7 +187,7 @@ public class BoatController : MonoBehaviour
                     crateRb.AddTorque(randomTorque, ForceMode.Impulse);
                 }
             }
-            if (useAIControl)
+            if (!useAIControl)
                 Time.timeScale = 0;
             StartCoroutine(dieAfterTime());
         }

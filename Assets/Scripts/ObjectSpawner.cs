@@ -23,7 +23,7 @@ public class ObjectSpawner : MonoBehaviour
     private float nextSpawnTime;
     void Start()
     {
-        nextSpawnTime = Time.time + spawnInterval;
+        SpawnRandomObject();
     }
 
     void Update()
@@ -43,7 +43,6 @@ public class ObjectSpawner : MonoBehaviour
             return;
         }
 
-        // Select object based on probability
         SpawnableObject selectedObject = SelectObjectByProbability();
 
         if (selectedObject.prefab == null)
@@ -52,15 +51,13 @@ public class ObjectSpawner : MonoBehaviour
             return;
         }
 
-        // Generate random position within specified ranges
         float randomX = Random.Range(xRange.x, xRange.y) + transform.position.x;
         float randomZ = Random.Range(yRange.x, yRange.y) + transform.position.z;
 
-        // Spawn object at specified height
         Vector3 spawnPosition = new Vector3(randomX, selectedObject.spawnHeight, randomZ);
         GameObject spawnedObject = Instantiate(selectedObject.prefab, spawnPosition, Quaternion.identity);
+        spawnedObject.transform.eulerAngles = Vector3.up * Random.Range(-180f, 180f);
 
-        // Set target to player boat if it's an AI boat
         AIBoatController aiController = spawnedObject.GetComponent<AIBoatController>();
         if (aiController != null && BoatController.global != null)
         {
@@ -72,7 +69,6 @@ public class ObjectSpawner : MonoBehaviour
 
     SpawnableObject SelectObjectByProbability()
     {
-        // Calculate total probability
         float totalProbability = 0f;
         foreach (var obj in spawnableObjects)
         {
@@ -85,10 +81,8 @@ public class ObjectSpawner : MonoBehaviour
             return spawnableObjects[0];
         }
 
-        // Generate random value within total probability range
         float randomValue = Random.Range(0f, totalProbability);
 
-        // Select object based on cumulative probability
         float cumulativeProbability = 0f;
         foreach (var obj in spawnableObjects)
         {
@@ -99,7 +93,6 @@ public class ObjectSpawner : MonoBehaviour
             }
         }
 
-        // Fallback (should never reach here)
         return spawnableObjects[spawnableObjects.Count - 1];
     }
 
@@ -113,12 +106,10 @@ public class ObjectSpawner : MonoBehaviour
         spawnInterval = newInterval;
     }
 
-    // Draw gizmo in the editor to visualize spawn area
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
 
-        // Use average height of all spawnable objects, or default height
         float averageHeight = 0.5f;
         if (spawnableObjects != null && spawnableObjects.Count > 0)
         {
