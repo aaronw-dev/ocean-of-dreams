@@ -110,6 +110,9 @@ MonoBehaviour:
   splashSFX:
   - {fileID: 8300000, guid: 11bb5db1118e58e44bd4e79b9f1d05b9, type: 3}
   - {fileID: 8300000, guid: f35f06df88079464f90ed9796f1dcd3a, type: 3}
+  crateSounds:
+  - {fileID: 8300000, guid: 08dc683e42b6cb04599f0c9de5b66d56, type: 3}
+  - {fileID: 8300000, guid: 873d036966895c74aa6591281df62f90, type: 3}
 --- !u!54 &7378960292382736673
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -117,10 +120,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 215421945599079558}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}

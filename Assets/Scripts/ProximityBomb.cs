@@ -6,11 +6,16 @@ public class ProximityBomb : MonoBehaviour
     public float detectionRadius = 10f;
     public float damage = 50f;
     public float impactForce = 50f;
+    public float detonationDelay = 2f;
     public GameObject explosionPrefab;
     public AudioClip[] explosionSFX;
+    public ParticleSystem fuseParticles;
+    public AudioClip hissing;
 
     private AIBoatController aiBoatController;
     private bool detonated = false;
+    private bool timerStarted = false;
+    private float detonationTimer = 0f;
 
     void Start()
     {
@@ -22,23 +27,48 @@ public class ProximityBomb : MonoBehaviour
         if (detonated || aiBoatController.target == null)
             return;
 
-        float distance = Vector3.Distance(transform.position, aiBoatController.target.position);
-        if (distance <= detectionRadius)
+        if (!timerStarted)
         {
-            Detonate();
+            float distance = Vector3.Distance(transform.position, aiBoatController.target.position);
+            if (distance <= detectionRadius)
+            {
+                StartDetonationTimer();
+            }
+        }
+        else
+        {
+            detonationTimer -= Time.deltaTime;
+            if (detonationTimer <= 0f)
+            {
+                Detonate();
+            }
+        }
+    }
+
+    void StartDetonationTimer()
+    {
+        AudioManager.global.PlayAudioOneShot(hissing);
+        timerStarted = true;
+        detonationTimer = detonationDelay;
+
+        if (fuseParticles != null)
+        {
+            fuseParticles.gameObject.SetActive(true);
+            fuseParticles.Play();
         }
     }
 
     void Detonate()
     {
         detonated = true;
+        var emission = fuseParticles.emission;
+        emission.enabled = false;
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
         foreach (var hit in hits)
         {
             var boatController = hit.GetComponentInParent<BoatController>();
             if (boatController != null)
             {
-                // Calculate distance-based damage
                 float distance = Vector3.Distance(transform.position, hit.transform.position);
                 float t = Mathf.Clamp01(distance / detectionRadius);
                 float distanceDamage = Mathf.Lerp(damage, 0f, t) + 10f;

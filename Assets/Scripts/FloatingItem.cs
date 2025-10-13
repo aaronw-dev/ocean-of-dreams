@@ -12,6 +12,7 @@ public class FloatingItem : MonoBehaviour
     public AudioClip[] splashSFX;
     bool enteredWater;
 
+    public AudioClip[] crateSounds;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -39,6 +40,7 @@ public class FloatingItem : MonoBehaviour
         if (boatController != null && !boatController.useAIControl)
         {
             ScoreManager.global.AddScore(score);
+            AudioManager.global.PlayAudioOneShot(crateSounds[Random.Range(0, crateSounds.Length - 1)]);
             Destroy(gameObject);
         }
     }
